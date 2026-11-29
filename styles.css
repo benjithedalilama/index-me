@@ -23,7 +23,7 @@ html {
 }
 
 body {
-  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-weight: 400;
   color: var(--text);
   background-color: var(--bg);
@@ -34,7 +34,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* layout */
@@ -179,7 +179,7 @@ main {
   letter-spacing: 0.1em;
   color: var(--text-muted);
   margin-bottom: 0.3rem;
-  font-family: 'Lora', Georgia, serif;
+  font-family: inherit;
 }
 
 .challenge-card-header h2 {
@@ -220,7 +220,7 @@ main {
 }
 
 .section-heading {
-  font-family: 'Lora', Georgia, serif;
+  font-family: inherit;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
