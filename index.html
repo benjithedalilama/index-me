@@ -4,18 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ben Imadali — Recent Projects</title>
+  <title>Ben Imadali</title>
   <meta name="description"
-    content="Ben Imadali — Recent projects built with AI coding tools. A practice in learning, not in proving how much code one can write.">
-  <meta property="og:title" content="Ben Imadali — Recent Projects">
+    content="Ben Imadali. Diving, foraging, eating well in Northern California, and building things I want to exist.">
+  <meta property="og:title" content="Ben Imadali">
   <meta property="og:description"
-    content="Recent projects built with AI coding tools. A practice in learning, not in proving how much code one can write.">
+    content="Diving, foraging, eating well in Northern California, and building things I want to exist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benimadali.com">
+  <meta property="og:image" content="https://benimadali.com/images/ben.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Ben Imadali — Recent Projects">
+  <meta name="twitter:title" content="Ben Imadali">
   <meta name="twitter:description"
-    content="Recent projects built with AI coding tools. A practice in learning, not in proving how much code one can write.">
+    content="Diving, foraging, eating well in Northern California, and building things I want to exist.">
+  <meta name="twitter:image" content="https://benimadali.com/images/ben.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,60 +29,61 @@
 
 <body>
   <div class="container">
-    <header>
-      <h1>Ben Imadali</h1>
-      <p class="tagline">Recent Projects</p>
-      <p class="challenge-intro">These projects are meant to show whats possible with current AI coding tools, and to
-        get in reps to learn about how to best use those tools. This is a practice in learning, not in proving how much
-        code one can write. Each project stems from a real problem I've seen out in the world, from sharing my favorite restaurants to exploring the ecology of a living woodland. Take a look :)</p>
+    <header class="about">
+      <img class="portrait" src="/images/ben.jpg" alt="Ben Imadali, smiling, in a red knit sweater against a purple backdrop"
+        width="800" height="1000">
+      <div class="about-text">
+        <h1>Ben Imadali</h1>
+        <div class="bio">
+          <p>Hi, I'm Ben. I live in Northern California, and most of my free time goes to being outside and eating
+            well. I spearfish and dive along the coast, wander the woods after the first fall rains looking for
+            mushrooms, and have spent over a decade eating my way through every city I can get to.</p>
+          <p>I co-founded <a href="/projects/eatwild">Eat Wild</a> because I think the best way to get people to care
+            about the ocean and the forest is to get them out there, gathering and cooking their own food.</p>
+          <p>I also like building things I want to exist. A few of them are below.</p>
+        </div>
+      </div>
     </header>
 
     <main>
+      <h2 class="section-heading">Things I've made</h2>
       <div class="challenge">
         <div class="challenge-card">
           <div class="challenge-card-header">
-            <span class="number-label">#1</span>
-            <h2><a href="/projects/benslist">Ben's List</a></h2>
+            <h2><a href="https://benslist.food" target="_blank">Ben's List</a></h2>
           </div>
-          <p class="problem">My friends always ask me where to eat. I built a chatbot that gives them recommendations
-            I've curated from over a decade of eating around the world. I still prefer they text me directly, but I
-            wanted to share it with the world.</p>
-          <p class="build-hook">Started as a basic chat tool. Nuked the UI, went minimal. Went from naively dumping all
-            data into a prompt to a two-stage LLM pipeline resulting in a 6-9x token reduction.</p>
-          <div class="challenge-card-meta">
-            <span>Claude Haiku + Sonnet</span>
-            <span>260 curated restaurants</span>
-          </div>
+          <p class="problem">A decade+ of curated restaurants, often with the dishes I'd recommend, that I've vetted and
+            made available for everyone to use. My vetted places are usually astonishingly good for the price, and
+            they're ones I want to exist in perpetuity. There are also spots I want to try, but I can't promise those
+            are great yet.</p>
           <div class="project-links">
             <a href="https://benslist.food" target="_blank">benslist.food ↗</a>
-            <a href="/projects/benslist">Full story →</a>
           </div>
         </div>
 
         <div class="challenge-card">
           <div class="challenge-card-header">
-            <span class="number-label">#2</span>
-            <h2><a href="/projects/forage">Forage</a></h2>
+            <h2><a href="https://forage.benimadali.com" target="_blank">Forage</a></h2>
           </div>
-          <p class="problem">I wanted to explore a living version of the Marin coast: walk under the oaks,
-            follow a creek to the ocean, and notice how the trees, wildlife, weather and tides fit together.</p>
-          <p class="build-hook">A first-person ecological survival game built with Claude and Codex.
-            Gather, craft, fish, dive the kelp forest, and see how your choices change the woodland.</p>
-          <div class="challenge-card-meta"><span>Three.js · WebGL</span><span>Play in your browser</span></div>
-          <div class="project-links"><a href="https://forage.benimadali.com">Play Forage →</a><a href="/projects/forage">Full story →</a></div>
+          <p class="problem">I got antsy waiting for the fall rains and the mushrooms to pop, and didn't get enough
+            spearfishing in this season, so I built a Northern California hunting, foraging, and spearfishing sim. It's
+            meant to be entertaining, but it's also meant to teach you about the Northern California coastal and forest
+            ecosystems.</p>
+          <div class="project-links">
+            <a href="https://forage.benimadali.com" target="_blank">forage.benimadali.com ↗</a>
+          </div>
         </div>
 
         <div class="challenge-card">
           <div class="challenge-card-header">
-            <span class="number-label">#3</span>
-            <h2><a href="/projects/wardrobe">Wardrobe</a></h2>
+            <h2><a href="https://wardrobe.benimadali.com" target="_blank">Wardrobe</a></h2>
           </div>
-          <p class="problem">A personal clothing studio: see what you own, organize pieces by category,
-            and put outfits together from your own wardrobe.</p>
-          <p class="build-hook">An image-first clothing catalog with search, favorites and an outfit studio.
-            Optional AI features use your own OpenAI key. Still building and refining it.</p>
-          <div class="challenge-card-meta"><span>Clothing catalog · Outfit studio</span><span>In development</span></div>
-          <div class="project-links"><a href="https://wardrobe.benimadali.com">Open Wardrobe →</a><a href="/projects/wardrobe">Full story →</a></div>
+          <p class="problem">I have a bunch of great pieces of clothing and wanted to be more intentional about taking
+            the time to put together outfits. I built a catalog of my entire wardrobe so I can easily see all of my
+            clothes, try them on (with AI), and save the outfits I like.</p>
+          <div class="project-links">
+            <a href="https://wardrobe.benimadali.com" target="_blank">wardrobe.benimadali.com ↗</a>
+          </div>
         </div>
       </div>
     </main>
