@@ -57,6 +57,47 @@ header h1 {
   color: var(--text);
 }
 
+/* about */
+.about {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.bio {
+  margin-top: 1rem;
+}
+
+.bio p {
+  color: var(--text-soft);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.bio a {
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+
+main > .section-heading {
+  margin-top: 0;
+}
+
 .tagline {
   margin-top: 0.5rem;
   font-size: 0.95rem;
@@ -371,6 +412,15 @@ footer a {
 
   header h1 {
     font-size: 1.5rem;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    max-width: 240px;
   }
 
   .container {
