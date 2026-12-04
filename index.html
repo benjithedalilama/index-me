@@ -6,17 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ben Imadali</title>
   <meta name="description"
-    content="Ben Imadali. Diving, foraging, eating well in Northern California, and building things I want to exist.">
+    content="Ben Imadali. Food, cooking and feeding people, and the hunting, spearfishing, foraging and kelp restoration around it.">
   <meta property="og:title" content="Ben Imadali">
   <meta property="og:description"
-    content="Diving, foraging, eating well in Northern California, and building things I want to exist.">
+    content="Food, cooking and feeding people, and the hunting, spearfishing, foraging and kelp restoration that feed into it.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://benimadali.com">
   <meta property="og:image" content="https://benimadali.com/images/ben.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Ben Imadali">
   <meta name="twitter:description"
-    content="Diving, foraging, eating well in Northern California, and building things I want to exist.">
+    content="Food, cooking and feeding people, and the hunting, spearfishing, foraging and kelp restoration that feed into it.">
   <meta name="twitter:image" content="https://benimadali.com/images/ben.jpg">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,73 +25,134 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script src="/web.js" defer></script>
 </head>
 
-<body>
-  <div class="container">
-    <header class="about">
-      <img class="portrait" src="/images/ben.jpg" alt="Ben Imadali, smiling, in a red knit sweater against a purple backdrop"
-        width="800" height="1000">
-      <div class="about-text">
-        <h1>Ben Imadali</h1>
-        <div class="bio">
-          <p>Hi, I'm Ben. I live in Northern California, and most of my free time goes to being outside and eating
-            well. I love foraging for wild mushrooms, mussels, and more, and have been hunting deer and spearfishing
-            more recently.</p>
-          <p>I'm an engineer turned product manager who loves solving problems in a human way through empathy,
-            curiosity, and humility. Currently, I'm a technical product manager enabling programmable supply chain for
-            building materials at <a href="https://sibipro.com" target="_blank">Sibi</a>.</p>
+<body class="home">
+  <main class="home-main">
+      <section class="web-section">
+        <div class="web-stage" id="web-stage">
+          <canvas id="web" role="img"
+            aria-label="A slowly turning 3D web of Ben's projects and interests. Use the buttons beside it to explore."></canvas>
+          <p class="web-hint" aria-hidden="true">Drag to spin. Click anything.</p>
         </div>
-      </div>
-    </header>
+        <div class="web-panel" id="web-panel" aria-live="polite"></div>
 
-    <main>
-      <h2 class="section-heading">Things I've made</h2>
-      <div class="challenge">
-        <div class="challenge-card">
-          <div class="challenge-card-header">
-            <h2><a href="https://benslist.food" target="_blank">Ben's List</a></h2>
-          </div>
-          <p class="problem">A decade+ of curated restaurants, often with the dishes I'd recommend, that I've vetted and
-            made available for everyone to use. My vetted places are usually astonishingly good for the price, and
-            they're ones I want to exist in perpetuity. There are also spots I want to try, but I can't promise those
-            are great yet. <a href="https://chefben.substack.com/p/know-good-food" target="_blank">Learn more about how I vet restaurant recommendations.</a></p>
-          <div class="project-links">
-            <a href="https://benslist.food" target="_blank">benslist.food ↗</a>
-          </div>
+        <!-- Everything the web shows comes from these articles. Without JavaScript they render as a plain list.
+             data-links lists the ids each node connects to (connections go both ways). -->
+        <div class="web-data" id="web-data">
+          <article data-node="grass" data-group="earth" data-links="spearfishing forage map mussels school">
+            <h3>Touching grass</h3>
+            <figure><img src="/images/web/hunting.jpg" alt="Ben scouting a burned-over ridge with binoculars, a rifle on his pack" loading="lazy"></figure>
+            <p>Over the last few years, I've been learning how to hunt deer, spearfish, and forage for mushrooms. I love
+              food and love connecting with exactly where it comes from, straight from the source.</p>
+          </article>
+
+          <article data-node="spearfishing" data-group="earth" data-links="urchins ranch">
+            <h3>Spearfishing</h3>
+            <figure><img src="/images/web/spearfishing.jpg" alt="Ben in a camo wetsuit on a cobble beach after a dive" loading="lazy"></figure>
+            <p>I love diving. It's peaceful, beautiful, and very humbling, and next to deer hunting it's the hardest
+              thing I've learned in the last five years. The first time I went spearfishing, in 2023, I didn't find
+              any fish. I just saw urchins everywhere. That's what got me learning about the kelp forest and seeing
+              how I can make an impact.</p>
+          </article>
+
+          <article data-node="ranch" data-group="restoration" data-links="urchins spearfishing">
+            <h3>Tiny urchin ranch</h3>
+            <p>I bought an aquarium and tried building a tiny urchin ranch. Doing it alone turned out to be hard, and
+              it's an expensive business to run, so I sold the aquarium.</p>
+          </article>
+
+          <article data-node="urchins" data-group="coast" data-links="mussels crowds">
+            <h3>Sea urchin adventures</h3>
+            <figure><img src="/images/web/uni.jpg" alt="A container of fresh orange uni on the rocks, purple urchins behind it" loading="lazy"></figure>
+            <p>I've guided sea urchin foraging adventures, with organizations like the <a
+                href="https://www.usalproject.com" target="_blank">Usal Project</a> alongside <a
+                href="https://www.instagram.com/nathanmaxwellcann/" target="_blank">Nathan Maxwell Cann</a>, and
+              independently, to help teach people about the kelp ecosystem and kelp deforestation.</p>
+          </article>
+
+          <article data-node="mussels" data-group="coast" data-links="crowds school">
+            <h3>Mussel feasts</h3>
+            <figure><img src="/images/web/mussel-feast-pot.jpg" alt="Ben pouring white wine into a steaming pot of mussels on the beach, people prepping food behind him" loading="lazy"></figure>
+            <figure><img src="/images/web/mussels.jpg" alt="A cooler packed with freshly foraged mussels" loading="lazy"></figure>
+            <p>I've guided mussel foraging for groups of 5 to 40 people. We learn about the intertidal ecosystem,
+              forage mussels (plus crab and urchin if we find them), then cook a big feast. Usually there's a lot of
+              wine flowing and bread being broken and dipped into the broth. The last two years, I did this with the
+              Bioregional Explorers Club, collaborating with Chef <a
+                href="https://www.herbnculture.com/about-the-chef.html" target="_blank">Jay Holecek</a>.</p>
+          </article>
+
+          <article data-node="forage" data-group="earth" data-links="map">
+            <h3><a href="https://forage.benimadali.com" target="_blank">Forage</a></h3>
+            <figure><img src="/images/web/hericium.jpg" alt="A white, shaggy Hericium mushroom growing on a mossy log" loading="lazy"></figure>
+            <p>This fall it had been raining and I couldn't wait to get out foraging, so I built a game: a Northern
+              California hunting, foraging and spearfishing sim that teaches you about our coastal and forest
+              ecosystems.</p>
+            <div class="project-links">
+              <a href="https://forage.benimadali.com" target="_blank">forage.benimadali.com ↗</a>
+            </div>
+          </article>
+
+          <article data-node="map" data-group="earth">
+            <h3><a href="https://mushrooms.benimadali.com" target="_blank">Mushroom map</a></h3>
+            <figure><img src="/images/web/porcini.jpg" alt="A fresh porcini held up over the forest floor" loading="lazy"></figure>
+            <p>When it rains, I'm out mushroom foraging and always trying to learn more about the forest ecosystem on
+              land. I built a data-driven prediction model and map that finds coastal-forest habitats so I can target
+              specific edible species, using public data and my own.</p>
+            <div class="project-links">
+              <a href="https://mushrooms.benimadali.com" target="_blank">mushrooms.benimadali.com ↗</a>
+            </div>
+          </article>
+
+          <article data-node="school" data-group="table" data-label="Cooking school" data-links="crowds benslist">
+            <h3><a href="https://chefben.substack.com" target="_blank">Online cooking school</a></h3>
+            <figure><img src="/images/web/cooking-school-sketch.jpg" alt="A watercolor sketch of ingredients: a lobster, oysters, corn, cheeses, salami, a baguette and cuts of meat" loading="lazy"></figure>
+            <p>I love cooking and sharing that love with others. I built an online cooking school that grew to about 300
+              people, and the recipes live on my Substack. The goal was to lower the mental barrier to starting
+              cooking, and to learn from experience despite the inevitable failures and mistakes along the way. I
+              believe there are fundamental skills you can build and apply to any cooking, so I built a framework for
+              them called <a href="https://chefben.substack.com/p/what-the-hell-is-the-thicc-cooking"
+                target="_blank">THICC</a>.</p>
+            <div class="project-links">
+              <a href="https://chefben.substack.com" target="_blank">chefben.substack.com ↗</a>
+            </div>
+          </article>
+
+
+          <article data-node="crowds" data-group="table" data-label="Cooking for crowds" data-links="benslist">
+            <h3>Cooking for a crowd</h3>
+            <figure><img src="/images/web/camp-dinner.jpg" alt="Ben plating dinner for a whole camp, a long table covered in plates of rice, black-eyed peas, greens and cornbread" loading="lazy"></figure>
+            <p>I've been cooking for groups for over a decade, and more recently I've been feeding the Serpent Queen camp
+              at Burning Man. That looks like wood-fired pizza at sunrise after a long night, and a steady stream of
+              nourishing meals throughout the week, all running on solar power and refrigeration, with plenty of
+              logistics to boot.</p>
+          </article>
+
+          <article data-node="benslist" data-group="table">
+            <h3><a href="https://benslist.food" target="_blank">Ben's List</a></h3>
+            <figure>
+              <img src="/images/web/wings.jpg" alt="A heaping plate of salt and pepper chicken wings with sliced jalapeños" loading="lazy">
+              <figcaption>Salt and pepper chicken wings at <a href="https://benslist.food/s/capital-cfe61e"
+                  target="_blank">Capital</a> in San Francisco</figcaption>
+            </figure>
+            <p>I love eating, too. Ben's List is a global restaurant list I've built over a decade, with dish
+              recommendations. It's become a go-to for people who want to eat and drink well, especially at places so
+              good for the price they feel like a steal. <a href="https://chefben.substack.com/p/know-good-food"
+                target="_blank">Here's how I vet them.</a></p>
+            <div class="project-links">
+              <a href="https://benslist.food" target="_blank">benslist.food ↗</a>
+            </div>
+          </article>
         </div>
+      </section>
 
-        <div class="challenge-card">
-          <div class="challenge-card-header">
-            <h2><a href="https://forage.benimadali.com" target="_blank">Forage</a></h2>
-          </div>
-          <p class="problem">I got antsy waiting for the fall rains and the mushrooms to pop, and didn't get enough
-            spearfishing in this season, so I built a Northern California hunting, foraging, and spearfishing sim. It's
-            meant to be entertaining, but it's also meant to teach you about the Northern California coastal and forest
-            ecosystems.</p>
-          <div class="project-links">
-            <a href="https://forage.benimadali.com" target="_blank">forage.benimadali.com ↗</a>
-          </div>
-        </div>
+  </main>
 
-        <div class="challenge-card">
-          <div class="challenge-card-header">
-            <h2><a href="https://wardrobe.benimadali.com" target="_blank">Wardrobe</a></h2>
-          </div>
-          <p class="problem">I have a bunch of great pieces of clothing and wanted to be more intentional about taking
-            the time to put together outfits. I built a catalog of my entire wardrobe so I can easily see all of my
-            clothes, try them on (with AI), and save the outfits I like.</p>
-          <div class="project-links">
-            <a href="https://wardrobe.benimadali.com" target="_blank">wardrobe.benimadali.com ↗</a>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <footer>
-      <a href="mailto:me@benimadali.com">Say Hello</a>
-    </footer>
-  </div>
+  <nav class="corner-links" aria-label="More">
+    <a href="/about.html">About</a>
+    <a href="mailto:me@benimadali.com">Say hello</a>
+  </nav>
 </body>
 
 </html>
