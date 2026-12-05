@@ -13,7 +13,7 @@
     earth: { name: 'Touching grass', color: '#f0a01e' },
     restoration: { name: 'Ecological restoration', color: '#6f3fd8' },
     coast: { name: 'On the coast', color: '#147fd1' },
-    table: { name: 'Feeding people', color: '#e4462a' },
+    table: { name: 'At the table', color: '#e4462a' },
   };
   // Rough direction each group sits in, before the layout settles. y is up.
   const DIRS = {
