@@ -462,6 +462,13 @@ footer a {
 }
 
 /* ---- homepage: the 3D web fills the screen, the caption sits beside it ---- */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
 .home-main {
   width: 100%;
   display: grid;
@@ -563,8 +570,7 @@ html:not(.js-web) .home-main {
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;
-  padding: 0.2rem 0.4rem;
-  margin-right: -0.4rem;
+  padding: 0.2rem 0 0.2rem 0.4rem;
 }
 
 .web-close:hover {

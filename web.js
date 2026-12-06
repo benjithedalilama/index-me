@@ -254,8 +254,11 @@
         ctx.stroke();
       }
 
-      const showLabel = n === focused || n === hovered || (focused ? isLit(n) : depth > 0.42);
-      if (showLabel) {
+      // Labels fade with depth as nodes turn away, and ease in and out when focus changes,
+      // so text never pops on or off.
+      const want = n === focused || n === hovered ? 1 : focused ? (isLit(n) ? 1 : 0) : smoothstep(0.28, 0.56, depth);
+      n.labelA = n.labelA === undefined ? want : n.labelA + (want - n.labelA) * (reduceMotion ? 1 : 0.1);
+      if (n.labelA > 0.01) {
         // Draw at a fixed font size and scale the canvas, so text grows and shrinks continuously
         // instead of stepping between whole pixel sizes as the web turns.
         const size = clamp(11.5 * n.s, 9.5, 15) * (n === focused ? 1.25 : 1);
@@ -270,13 +273,18 @@
         ctx.lineWidth = 4 / scale;
         ctx.strokeStyle = '#fafafa';
         ctx.fillStyle = '#16120d';
-        ctx.globalAlpha = Math.min(1, alpha * 1.1);
+        ctx.globalAlpha = Math.min(1, alpha * 1.1) * n.labelA;
         ctx.strokeText(n.label, 0, 0);
         ctx.fillText(n.label, 0, 0);
         ctx.restore();
       }
       ctx.globalAlpha = 1;
     });
+  }
+
+  function smoothstep(a, b, x) {
+    const u = clamp((x - a) / (b - a), 0, 1);
+    return u * u * (3 - 2 * u);
   }
 
   function frame(now) {
@@ -452,6 +460,14 @@
     drag = null;
     stage.classList.remove('dragging');
   });
+
+  // A sideways trackpad swipe over the web spins it, rather than scrolling or swiping the page.
+  canvas.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    follow = false;
+    view.yaw -= e.deltaX * 0.004;
+  }, { passive: false });
 
   canvas.addEventListener('pointercancel', () => { drag = null; stage.classList.remove('dragging'); });
   canvas.addEventListener('pointerleave', () => { if (!drag) hovered = null; });
