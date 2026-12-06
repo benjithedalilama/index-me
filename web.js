@@ -406,6 +406,7 @@
     renderPanel(n);
     setHash(n.id);
     start();
+    if (window.track) window.track('node_opened', { node: n.id, label: n.label });
   }
 
   function unfocus() {
