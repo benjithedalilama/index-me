@@ -14,6 +14,7 @@
     restoration: { name: 'Ecological restoration', color: '#6f3fd8' },
     coast: { name: 'On the coast', color: '#147fd1' },
     table: { name: 'At the table', color: '#e4462a' },
+    software: { name: 'Building tools', color: '#0f9b74' },
   };
   // Rough direction each group sits in, before the layout settles. y is up.
   const DIRS = {
@@ -21,6 +22,7 @@
     restoration: [0.2, 0.95, -0.6],
     coast: [1, 0.15, 0.1],
     table: [0, -0.95, 0.5],
+    software: [-0.35, -0.45, -0.9],
   };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
